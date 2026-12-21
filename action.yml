@@ -1,0 +1,107 @@
+name: Ad video shot lists from product briefs
+description: Run the Meta Ad Video Shot-List Scraper Apify Actor on product briefs and save a flat shot table with script skeleton and reference breakdown rows as JSON and CSV.
+author: benthepythondev
+branding:
+  icon: film
+  color: orange
+inputs:
+  apify_token:
+    description: Apify API token with permission to run Actors.
+    required: true
+  brief:
+    description: One product brief as a single string. Use this or input_csv, not both.
+    required: false
+    default: ''
+  input_csv:
+    description: Path to a CSV file with a product_brief column (and optional brief_id, reference_video_url and keyword columns). Use this or brief, not both.
+    required: false
+    default: ''
+  brief_column:
+    description: Header of the product brief column in input_csv.
+    required: false
+    default: product_brief
+  reference_video_column:
+    description: Optional header with a public video or Meta Ad Library URL for the brief.
+    required: false
+    default: reference_video_url
+  keyword_column:
+    description: Optional header with a Meta Ad Library search keyword for the brief.
+    required: false
+    default: keyword
+  video_url:
+    description: Public MP4, MOV, WebM, M4V or Meta Ad Library URL to use with brief.
+    required: false
+    default: ''
+  keyword:
+    description: Meta Ad Library keyword used with brief when video_url is empty.
+    required: false
+    default: Nike
+  country:
+    description: Two-letter ISO country code or ALL for Meta Ad Library searches.
+    required: false
+    default: US
+  max_videos:
+    description: Videos analyzed per brief (1 to 50). Non-paying Apify accounts are capped at 3 per run.
+    required: false
+    default: '1'
+  max_briefs:
+    description: Maximum briefs sent to the Actor in one run (1 to 50).
+    required: false
+    default: '5'
+  max_charge_usd:
+    description: Optional Apify maximum total charge in USD for each brief run. Leave empty to compute max_videos times 0.09 plus 0.00005 plus a 0.50 buffer.
+    required: false
+    default: ''
+  output_path:
+    description: File path for the JSON array of flat shot rows.
+    required: false
+    default: shot-table.json
+  csv_path:
+    description: File path for the CSV shot table. Leave empty to skip the CSV file.
+    required: false
+    default: shot-table.csv
+outputs:
+  count:
+    description: Number of shot and status rows written.
+    value: ${{ steps.run.outputs.count }}
+  variants:
+    description: Number of script skeleton variants available for rendering.
+    value: ${{ steps.run.outputs.variants }}
+  script_shots:
+    description: Number of script_skeleton shot rows written.
+    value: ${{ steps.run.outputs.script_shots }}
+  errors:
+    description: Number of briefs that returned an error row.
+    value: ${{ steps.run.outputs.errors }}
+  output_path:
+    description: Path of the written JSON shot table.
+    value: ${{ steps.run.outputs.output_path }}
+  csv_path:
+    description: Path of the written CSV shot table.
+    value: ${{ steps.run.outputs.csv_path }}
+runs:
+  using: composite
+  steps:
+    - id: run
+      shell: bash
+      env:
+        APIFY_TOKEN: ${{ inputs.apify_token }}
+        SHOT_LIST_BRIEF: ${{ inputs.brief }}
+        SHOT_LIST_INPUT_CSV: ${{ inputs.input_csv }}
+        SHOT_LIST_BRIEF_COLUMN: ${{ inputs.brief_column }}
+        SHOT_LIST_REFERENCE_COLUMN: ${{ inputs.reference_video_column }}
+        SHOT_LIST_KEYWORD_COLUMN: ${{ inputs.keyword_column }}
+        SHOT_LIST_VIDEO_URL: ${{ inputs.video_url }}
+        SHOT_LIST_KEYWORD: ${{ inputs.keyword }}
+        SHOT_LIST_COUNTRY: ${{ inputs.country }}
+        SHOT_LIST_MAX_VIDEOS: ${{ inputs.max_videos }}
+        SHOT_LIST_MAX_BRIEFS: ${{ inputs.max_briefs }}
+        SHOT_LIST_MAX_CHARGE_USD: ${{ inputs.max_charge_usd }}
+        SHOT_LIST_OUTPUT_PATH: ${{ inputs.output_path }}
+        SHOT_LIST_CSV_PATH: ${{ inputs.csv_path }}
+      run: |
+        args=(--github-output "$GITHUB_OUTPUT")
+        if [ -n "${SHOT_LIST_MAX_CHARGE_USD}" ]; then
+          args+=(--max-charge-usd "${SHOT_LIST_MAX_CHARGE_USD}")
+        fi
+        python3 "${{ github.action_path }}/scripts/run_shot_list.py" "${args[@]}"

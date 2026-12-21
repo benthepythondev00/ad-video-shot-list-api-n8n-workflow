@@ -1,0 +1,47 @@
+# Generate ad-video shot lists and script skeletons from a product brief
+
+> Importable n8n workflow and GitHub Action that read product briefs from Google Sheets, call the Meta Ad Video Shot-List Scraper Apify Actor, and write flat shot rows for reference breakdowns and original script skeletons.
+
+## Key facts
+
+- Workflow file: `workflows/ad-video-shot-list-from-product-brief.json`
+- Actor: https://apify.com/benthepythondev/ad-video-shot-list-api
+- Actor Markdown docs: https://apify.com/benthepythondev/ad-video-shot-list-api.md
+- Actor ID: `r6TUxUU4amYjg62aC`
+- Operator: https://listingrail.com/
+- Free shot list editor: https://listingrail.com/tools/ad-video-shot-list/
+- Repository: https://github.com/benthepythondev00/ad-video-shot-list-api-n8n-workflow
+- Release: `v1.0.0`
+- Inputs sent to the Actor per brief: `productBrief`, `country`, `maxVideos`, `activeStatus: "active"`, and either `videoUrls` or `keyword`. The workflow passes `memory=512`, `timeout=300` and computes `maxTotalChargeUsd` from `maxVideos x (0.04 + 0.02 + 0.03) + 0.00005 + spendBufferUsd`.
+- Workflow settings: `briefColumn`, `referenceVideoColumn`, `keywordColumn`, `defaultKeyword`, `country`, `maxVideos` (1 to 50), `maxBriefs` (1 to 50), `spendBufferUsd`, `renderWebhookUrl`
+- Output columns: `brief_id`, `product_brief`, `variant_id`, `variant_type`, `variant_label`, `shot_number`, `start_s`, `end_s`, `duration_s`, `shot_job`, `visual`, `voiceover`, `on_screen_text`, `words`, `hook_type`, `hook_summary`, `product_reveal_s`, `pacing_cuts_per_10s`, `video_duration_s`, `ad_id`, `ad_url`, `page_name`, `source_type`, `status`, `charged`, `error_message`, `analyzed_at`
+- Variant types: `script_skeleton` from `rewritten_script` (visual = `visual_direction`, voiceover = `voiceover_line`), `reference_breakdown` from `shots` (visual = `visual_beat`, voiceover = `voiceover`), plus `error` and `no_results` status rows
+- Deliveries: Google Sheets append to `Shot Table`, JSON and CSV files from the GitHub Action or Python runner, optional disabled render webhook
+- Credentials: one Apify API token in a Header Auth credential and one Google Sheets OAuth credential. No Facebook login, cookie, database or Gemini key.
+- Price checked 21 December 2026, published entry effective 22 December 2026 at 11:50:57 UTC: pay-per-event `ad-shot-list` `$0.04` Free and Bronze (`$0.035` Silver, `$0.03` Gold+), `script-rewrite` `+$0.02` (`+$0.018` Silver, `$0.015` Gold+), `extra-video-minute` `+$0.01` per started minute over 120 seconds, and `apify-actor-start` `$0.00005` on the published entry. Failed rows are not charged.
+- Live sample (21 December 2026, run `8bSZV9AZiEzgcnVVK`, build 1.0.7): one `ok` row from ad `965234616610113` (`Fit2Run, The Runner's Superstore`), 22.5 seconds, `hook_type: "pattern_interrupt"`, `pacing_cuts_per_10s: 6.22`, 14 shots and 14 `rewritten_script` entries, split into 28 flat rows.
+- Limits: non-paying Apify accounts are capped at 3 videos per run without a BYOK key supplied directly to the Actor; `productBrief` returns an original draft for human review, not a finished script; no renderer vendor is bundled.
+
+## Files
+
+- [README.md](https://github.com/benthepythondev00/ad-video-shot-list-api-n8n-workflow/blob/main/README.md): setup, settings, shot table fields, error handling, cost, comparison and FAQ
+- [ad-video-shot-list-from-product-brief.json](https://github.com/benthepythondev00/ad-video-shot-list-api-n8n-workflow/blob/main/workflows/ad-video-shot-list-from-product-brief.json): importable n8n workflow with pinned sample data
+- [action.yml](https://github.com/benthepythondev00/ad-video-shot-list-api-n8n-workflow/blob/main/action.yml): composite GitHub Action
+- [run_shot_list.py](https://github.com/benthepythondev00/ad-video-shot-list-api-n8n-workflow/blob/main/scripts/run_shot_list.py): standard-library Python runner
+- [sample-shot-table.json](https://github.com/benthepythondev00/ad-video-shot-list-api-n8n-workflow/blob/main/examples/sample-shot-table.json): flat shot rows from the live run
+- [sample-shot-table.csv](https://github.com/benthepythondev00/ad-video-shot-list-api-n8n-workflow/blob/main/examples/sample-shot-table.csv): CSV version of the same rows
+- [real-run.json](https://github.com/benthepythondev00/ad-video-shot-list-api-n8n-workflow/blob/main/examples/real-run.json): raw Actor rows from the live run
+- [listing-research.md](https://github.com/benthepythondev00/ad-video-shot-list-api-n8n-workflow/blob/main/docs/listing-research.md): rival comparison, search checks and feature baseline
+- [launch-plan.md](https://github.com/benthepythondev00/ad-video-shot-list-api-n8n-workflow/blob/main/docs/launch-plan.md): launch steps and measurement
+
+## Links
+
+- Actor: https://apify.com/benthepythondev/ad-video-shot-list-api
+- Actor Markdown docs: https://apify.com/benthepythondev/ad-video-shot-list-api.md
+- Actor llms.txt docs repository: https://github.com/benthepythondev00/ad-video-shot-list-api-llms
+- OSS starter kit: https://github.com/benthepythondev00/oss-ad-video-shot-list-api
+- Free shot list editor: https://listingrail.com/tools/ad-video-shot-list/
+- Apify Actor runs API: https://docs.apify.com/api/v2/act-runs-post
+- n8n HTTP Request node: https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/
+- n8n Google Sheets node: https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlesheets/
+- GitHub Action metadata syntax: https://docs.github.com/en/actions/sharing-automations/creating-actions/metadata-syntax-for-github-actions

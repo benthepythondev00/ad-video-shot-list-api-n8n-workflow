@@ -1,0 +1,143 @@
+[
+  {
+    "brief_id": "folding-desk",
+    "variant_id": "folding-desk-965234616610113-script",
+    "product_brief": "Folding wall-mounted desk for small apartments: folds flat against the wall, holds a laptop and monitor, $249 with free shipping, for remote workers in studio apartments.",
+    "ad_id": "965234616610113",
+    "ad_url": "https://www.facebook.com/ads/library/?id=965234616610113",
+    "page_name": "Fit2Run, The Runner's Superstore",
+    "hook_type": "pattern_interrupt",
+    "hook_summary": "A runner ties shoes and jumps into motion in a sunny park to upbeat energetic music.",
+    "video_duration_s": 22.5,
+    "pacing_cuts_per_10s": 6.22,
+    "product_reveal_s": "",
+    "shots": [
+      {
+        "shot_number": 1,
+        "start_s": 0,
+        "end_s": 1,
+        "shot_job": "hook",
+        "visual_direction": "Close up of hands closing a cluttered laptop on a cramped tiny table.",
+        "voiceover_line": "Stuck working in a tiny studio apartment?",
+        "on_screen_text": "Tiny studio apartment?"
+      },
+      {
+        "shot_number": 2,
+        "start_s": 1,
+        "end_s": 2,
+        "shot_job": "b_roll",
+        "visual_direction": "Low angle shot of someone pushing a bulky desk out of the way.",
+        "voiceover_line": "Tired of tripping over your bulky office setup?",
+        "on_screen_text": "No room for a desk?"
+      },
+      {
+        "shot_number": 3,
+        "start_s": 2,
+        "end_s": 3.8,
+        "shot_job": "b_roll",
+        "visual_direction": "Person pulling down a sleek wall-mounted folding desk effortlessly.",
+        "voiceover_line": "Meet the ultimate space-saving wall desk.",
+        "on_screen_text": "Folds flat against the wall"
+      },
+      {
+        "shot_number": 4,
+        "start_s": 3.8,
+        "end_s": 5,
+        "shot_job": "b_roll",
+        "visual_direction": "Close up of desk surface locking securely into place.",
+        "voiceover_line": "Sturdy enough for your entire workstation.",
+        "on_screen_text": "Holds laptop & monitor"
+      },
+      {
+        "shot_number": 5,
+        "start_s": 5,
+        "end_s": 6.5,
+        "shot_job": "b_roll",
+        "visual_direction": "Remote worker sitting down comfortably in a neat small room.",
+        "voiceover_line": "Get your productivity back without losing your floor space.",
+        "on_screen_text": "Work remote in style"
+      },
+      {
+        "shot_number": 6,
+        "start_s": 6.5,
+        "end_s": 8,
+        "shot_job": "b_roll",
+        "visual_direction": "Side tracking shot showing the ultra-slim profile folded against the wall.",
+        "voiceover_line": "It folds completely flat when you clock out.",
+        "on_screen_text": "Disappears when not in use"
+      },
+      {
+        "shot_number": 7,
+        "start_s": 8,
+        "end_s": 9.5,
+        "shot_job": "b_roll",
+        "visual_direction": "Panning shot across a clean, minimalist apartment living room.",
+        "voiceover_line": "Transform your small room into a professional office instantly.",
+        "on_screen_text": "Instant home office"
+      },
+      {
+        "shot_number": 8,
+        "start_s": 9.5,
+        "end_s": 11,
+        "shot_job": "social_proof",
+        "visual_direction": "Happy remote worker typing away happily on the wall desk.",
+        "voiceover_line": "Loved by thousands of remote workers.",
+        "on_screen_text": "Remote worker approved"
+      },
+      {
+        "shot_number": 9,
+        "start_s": 11,
+        "end_s": 12.8,
+        "shot_job": "social_proof",
+        "visual_direction": "Quick montage of different people using the folding desk in various studio apartments.",
+        "voiceover_line": "Perfect for tight spaces, dorms, and tiny homes.",
+        "on_screen_text": "Made for small spaces"
+      },
+      {
+        "shot_number": 10,
+        "start_s": 12.8,
+        "end_s": 14.5,
+        "shot_job": "b_roll",
+        "visual_direction": "Rear view of a person folding the desk up in under five seconds.",
+        "voiceover_line": "Setup takes minutes, and cleaning up takes seconds.",
+        "on_screen_text": "Quick 5-minute install"
+      },
+      {
+        "shot_number": 11,
+        "start_s": 14.5,
+        "end_s": 16,
+        "shot_job": "b_roll",
+        "visual_direction": "Side angle highlighting the durable wood finish and metal brackets.",
+        "voiceover_line": "Built with premium materials designed to last.",
+        "on_screen_text": "Heavy-duty steel brackets"
+      },
+      {
+        "shot_number": 12,
+        "start_s": 16,
+        "end_s": 17.5,
+        "shot_job": "social_proof",
+        "visual_direction": "Satisfied customer smiling at their organized workstation.",
+        "voiceover_line": "Say goodbye to kitchen table workspace.",
+        "on_screen_text": "Upgrade your setup"
+      },
+      {
+        "shot_number": 13,
+        "start_s": 17.5,
+        "end_s": 19.5,
+        "shot_job": "social_proof",
+        "visual_direction": "Close up of laptop and monitor resting securely on the open desk.",
+        "voiceover_line": "Everything you need to work comfortably from home.",
+        "on_screen_text": "Only $249"
+      },
+      {
+        "shot_number": 14,
+        "start_s": 19.5,
+        "end_s": 22.5,
+        "shot_job": "cta",
+        "visual_direction": "End card displaying product name, price, and shipping details over a clean minimalist background.",
+        "voiceover_line": "Order yours today for just $249 with free shipping!",
+        "on_screen_text": "FOLDING WALL DESK | $249 + Free Shipping"
+      }
+    ]
+  }
+]

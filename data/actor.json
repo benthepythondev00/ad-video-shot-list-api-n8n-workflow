@@ -1,0 +1,88 @@
+{
+  "actor": "benthepythondev/ad-video-shot-list-api",
+  "actor_id": "r6TUxUU4amYjg62aC",
+  "name": "ad-video-shot-list-api",
+  "title": "Meta Ad Video Shot-List Scraper - Hook, Script & Brief API",
+  "description": "Extract 4-column shot lists, monotonic cut timestamps, voiceover, on-screen text, hook type, pacing, and product_reveal_s from Meta Ad Library URLs, Page IDs, keywords, or direct MP4/MOV/WebM URLs, plus optional productBrief script rewrites. No login, zero charge on failures.",
+  "categories": [
+    "MARKETING",
+    "AI",
+    "SOCIAL_MEDIA"
+  ],
+  "store_url": "https://apify.com/benthepythondev/ad-video-shot-list-api",
+  "markdown_url": "https://apify.com/benthepythondev/ad-video-shot-list-api.md",
+  "mcp_url": "https://mcp.apify.com/?tools=benthepythondev/ad-video-shot-list-api",
+  "pricing_events": [
+    {
+      "event": "apify-actor-start",
+      "price_usd": 5e-05,
+      "title": "Actor Start",
+      "is_one_time": true
+    },
+    {
+      "event": "listing",
+      "price_usd": 0.0025,
+      "title": "Listing",
+      "is_one_time": false
+    },
+    {
+      "event": "listing-with-details",
+      "price_usd": 0.006,
+      "title": "Listing with details",
+      "is_one_time": false
+    }
+  ],
+  "upcoming_pricing": {
+    "starts_at": "2026-12-22T11:50:57Z",
+    "events": [
+      {
+        "event": "ad-shot-list",
+        "price_usd": 0.04,
+        "title": "Ad video shot list",
+        "is_one_time": false
+      },
+      {
+        "event": "extra-video-minute",
+        "price_usd": 0.01,
+        "title": "Extra video minute (over 2 min)",
+        "is_one_time": false
+      },
+      {
+        "event": "script-rewrite",
+        "price_usd": 0.02,
+        "title": "Product-brief script rewrite",
+        "is_one_time": false
+      }
+    ]
+  },
+  "published_pricing": {
+    "effective_at": "2026-12-22T11:50:57Z",
+    "is_active": false,
+    "events": [
+      {
+        "event": "ad-shot-list",
+        "price_usd": 0.04,
+        "title": "Ad video shot list",
+        "is_one_time": false
+      },
+      {
+        "event": "extra-video-minute",
+        "price_usd": 0.01,
+        "title": "Extra video minute (over 2 min)",
+        "is_one_time": false
+      },
+      {
+        "event": "script-rewrite",
+        "price_usd": 0.02,
+        "title": "Product-brief script rewrite",
+        "is_one_time": false
+      }
+    ]
+  },
+  "stats": {
+    "total_runs": 173,
+    "total_users": 1,
+    "monthly_users": 0
+  },
+  "generated_from": "https://api.apify.com/v2/acts/benthepythondev~ad-video-shot-list-api"
+}
